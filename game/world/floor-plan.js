@@ -1,10 +1,13 @@
-// The room geometry every other file agrees on. The playfield owns
-// two thirds of the frame so guards, cones and cover are the largest
-// shapes on the sheet; the rail is a servant, never the scene.
+// One-frame geometry: the stealth scene owns about four fifths of
+// the cover width and nearly all of its height. Three small proof
+// insets sit beside it; one slim priced strip sits below. There is
+// no side rail of panels and no economy footer competing with the
+// guards, their solid cones, the shade aisle, folio and EXIT.
 export const W = 1024;
 export const H = 640;
-export const FLOOR = { x: 16, y: 92, w: 696, h: 452 };
-export const RAIL = { x: 728, y: 92, w: 280, h: 452 };
+export const FLOOR = { x: 12, y: 64, w: 812, h: 492 };
+export const PROOFS = { x: 836, y: 64, w: 176, h: 492 };
+export const STRIP = { x: 12, y: 566, w: 1000, h: 62 };
 export const INK = '#1d2733';
 export const CREAM = '#f7ecd2';
 export const TEAL = '#0b7a68';

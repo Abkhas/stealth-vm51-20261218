@@ -1,12 +1,17 @@
-// One big outlined librarian: coat trapezoid, head, hat, eyes that
-// look where the cone points, tool in hand. Guards are drawn at
-// roughly twice the old scale so they own the glance with the cones.
+// One huge outlined librarian: coat trapezoid, head, hat, eyes
+// that look where the cone points, tool in hand. Guards are the
+// largest figures on the cover, drawn at 1.4x so name, state and
+// cone read as one person at judge shrink.
 import { INK } from '../world/floor-plan.js';
 import { drawHat } from './guard-hats.js';
 import { drawTool } from './guard-tools.js';
 export function drawLibrarian(ctx, g) {
   const x = g.px;
   const y = g.py;
+  ctx.save();
+  ctx.translate(x, y + 44);
+  ctx.scale(1.4, 1.4);
+  ctx.translate(-x, -(y + 44));
   ctx.beginPath();
   ctx.ellipse(x, y + 44, 30, 9, 0, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(60,40,20,0.30)';
@@ -40,4 +45,5 @@ export function drawLibrarian(ctx, g) {
   ctx.arc(x + 7 + ex, y - 29 + ey, 3.2, 0, Math.PI * 2);
   ctx.fill();
   drawTool(ctx, g, x, y);
+  ctx.restore();
 }

@@ -1,17 +1,25 @@
-// The footfall ring around the cat: solid rings at the heard
-// radius, labelled with the masking rule where the carpet helps.
+// Footfall around the cat: solid rings at the heard radius plus
+// a white player ring in the shade, labelled in words. Feet are a
+// measured system, printed where the cat stands.
 import { INK } from '../world/floor-plan.js';
 import { pill } from '../hud/canvas-kit.js';
-import { MASKING_LABEL } from '../systems/masking-surfaces.js';
 export function drawNoiseRing(ctx, x, y, footfall, onCarpet) {
+  ctx.beginPath();
+  ctx.arc(x, y + 6, 62, 0, Math.PI * 2);
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 6;
+  ctx.stroke();
   for (const scale of [1, 0.66]) {
     ctx.beginPath();
-    ctx.arc(x, y + 8, footfall.radius * scale, 0, Math.PI * 2);
+    ctx.arc(x, y + 8, Math.max(30, footfall.radius * 1.5) * scale,
+      0, Math.PI * 2);
     ctx.strokeStyle = onCarpet
-      ? 'rgba(11,122,104,0.75)' : 'rgba(217,35,35,0.65)';
+      ? 'rgba(11,122,104,0.80)' : 'rgba(217,35,35,0.70)';
     ctx.lineWidth = 4;
     ctx.stroke();
   }
-  pill(ctx, onCarpet ? `${MASKING_LABEL} · hushed` : 'marble clatter · heard',
-    x, y + 58, 14, '#ffffff', INK, 'center');
+  pill(ctx, onCarpet
+    ? `FOOTFALL hushed · heard ${footfall.heard}`
+    : `FOOTFALL clatter · heard ${footfall.heard}`,
+  x, y + 86, 17, '#ffffff', INK, 'center');
 }

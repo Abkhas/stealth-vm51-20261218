@@ -1,6 +1,6 @@
-// Shot 3, a second named level with the stacks mid-turn: different
-// room, different aisle, different roster wary percents, cat on
-// marble where footfall clatters. Depth is shown, not claimed.
+// Shot 3, another distinct moment: level 237, stacks mid-turn,
+// cat caught on marble where footfall clatters and Silas hears.
+// Different room, aisle, wary numbers and danger than the cover.
 import { FLOOR } from '../world/floor-plan.js';
 import { STACK_TURNS } from '../world/stack-turns.js';
 import { levelAt } from './level-at.js';
@@ -21,16 +21,21 @@ export function drawSecondLevelScene(ctx) {
     nextName: STACK_TURNS[7].name,
     turnIn: 1.8,
     guards,
-    cat: [FLOOR.x + FLOOR.w * 0.36, FLOOR.y + FLOOR.h * 0.64],
-    catLabel: 'YOU · marble = heard',
-    headline: 'STACKS MID-TURN — cross in 1.8 s or pay the $44 toll',
+    cat: [FLOOR.x + FLOOR.w * 0.45, FLOOR.y + FLOOR.h * 0.66],
+    catLabel: 'YOU · heard!',
+    headline: 'STACKS TURN — cross in 1.8s or pay $44',
     footfall: footfallState({ moving: true, dashing: false, onCarpet: false }),
     onCarpet: false,
     flareGuard: guards[3],
     speech: {
-      x: guards[3].px - 40, y: guards[3].py - 68,
-      line: 'Paws on marble, Silas hears you',
+      x: guards[3].px - 226, y: guards[3].py - 152,
+      line: 'Paws on marble!',
     },
-    strip: 'LEVEL 237 — Return Aisle · Silas remembers · route changed · wary 64%',
+    strip: 'LEVEL 237 · Silas remembers · route changed · WARY 64%',
+    proofs: [
+      { kind: 'hide', top: 'MARBLE FEET', big: 'HEARD 18', sub: 'carpet hushes', bg: '#7a1f2b' },
+      { kind: 'toss', top: 'WAIT TOLL', big: '-$44', sub: 'or cross now', bg: '#8a5a10' },
+      { kind: 'exit', top: '384 LEVELS', big: '1,152', sub: 'medals · 20 cover', bg: '#0f5132' },
+    ],
   });
 }

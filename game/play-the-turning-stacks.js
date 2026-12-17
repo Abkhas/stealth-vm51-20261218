@@ -214,8 +214,8 @@ function drawGame() {
     turnIn: game.bellPause > 0 ? game.bellPause : turn.inSeconds,
     guards: game.guards,
     cat: [game.cat.x, game.cat.y],
-    catLabel: game.folio ? 'YOU · folio in paws' : 'YOU',
-    headline: 'SLIP IN 2.6 s — or the stacks seal the $1,080 Folio',
+    catLabel: game.folio ? 'YOU · folio!' : 'YOU',
+    headline: 'SLIP IN 2.6s — or lose the $1,080 Folio',
     footfall: game.footfall
       || footfallState({ moving: false, dashing: false, onCarpet: true }),
     onCarpet: game.onCarpet !== false,
@@ -226,7 +226,7 @@ function drawGame() {
     drawArc(ctx, [game.cat.x, game.cat.y], game.landing);
     drawLanding(ctx, game.landing[0], game.landing[1]);
   }
-  pill(ctx, game.message, 512, 34, 15, 'rgba(13,36,32,0.94)',
+  pill(ctx, game.message, 418, 540, 15, 'rgba(13,36,32,0.94)',
     '#f7ecd2', 'center');
 }
 

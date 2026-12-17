@@ -1,6 +1,7 @@
-// Shot 1, the cover: near miss at 43 percent of the campaign.
-// Maud wary 76, cone flaring at the cat in the quiet aisle, speech
-// giving the cause, footfall hushed on carpet, folio and exit set.
+// Shot 1, the one-frame cover: near miss at level 164. Maud wary
+// 76% and losing interest, her solid cone clipped by the shelves
+// and flaring at the cat ringed in the teal shade, folio and EXIT
+// in the same frame, recovery and unseen proof in the insets.
 import { FLOOR } from '../world/floor-plan.js';
 import { STACK_TURNS } from '../world/stack-turns.js';
 import { levelAt } from './level-at.js';
@@ -11,7 +12,7 @@ export function coverState() {
   const guards = stagedGuards(null, {
     maud: { remembers: true, state: 'losing interest' },
   });
-  const cat = [FLOOR.x + FLOOR.w * 0.47, FLOOR.y + FLOOR.h * 0.68];
+  const cat = [FLOOR.x + FLOOR.w * 0.485, FLOOR.y + FLOOR.h * 0.71];
   return {
     level: levelAt(164),
     wary: 76,
@@ -20,16 +21,16 @@ export function coverState() {
     turnIn: 3.4,
     guards,
     cat,
-    catLabel: 'YOU · quiet aisle = hidden',
-    headline: 'SLIP IN 2.6 s — or the stacks seal the $1,080 Folio',
+    catLabel: 'YOU · in shade',
+    headline: 'SLIP IN 2.6s — or lose the $1,080 Folio',
     footfall: footfallState({ moving: true, dashing: false, onCarpet: true }),
     onCarpet: true,
     flareGuard: guards[0],
     speech: {
-      x: guards[0].px - 40, y: guards[0].py - 96,
+      x: guards[0].px - 30, y: guards[0].py - 112,
       line: "Who's by the atlases?",
     },
-    strip: 'NEAR MISS — Maud hunts the wrong aisle · hidden, wary cools 76% → 18% in 6 s',
+    strip: 'NEAR MISS → WARY 76% · Maud hunts the wrong aisle · cools to 18% in 6s',
   };
 }
 export function drawCoverScene(ctx) {

@@ -1,7 +1,11 @@
-// The thief: one big amber cat in a teal scarf, dark-outlined.
-// You, at a glance, at twice the old scale, tail up and folio-ready.
+// The thief: one huge amber cat in a teal scarf, dark-outlined,
+// ringed where it stands in shade. You, at a glance, tail up.
 import { INK, TEAL } from '../world/floor-plan.js';
 export function drawCat(ctx, x, y) {
+  ctx.save();
+  ctx.translate(x, y + 30);
+  ctx.scale(1.28, 1.28);
+  ctx.translate(-x, -(y + 30));
   ctx.beginPath();
   ctx.ellipse(x, y + 30, 34, 10, 0, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(60,40,20,0.30)';
@@ -49,4 +53,5 @@ export function drawCat(ctx, x, y) {
   ctx.arc(x + 7, y - 22, 3, 0, Math.PI * 2);
   ctx.arc(x + 24, y - 22, 3, 0, Math.PI * 2);
   ctx.fill();
+  ctx.restore();
 }

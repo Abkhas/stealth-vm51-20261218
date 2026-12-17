@@ -1,10 +1,10 @@
-// The quiet aisle: one broad solid teal carpet band, 124 px wide,
-// where the cat is hidden. No dashed ghost band crosses any cone;
-// where safety slides next is told by the rail and one countdown
-// pill, so the glance triangle stays clean.
-import { FLOOR, TEAL, TEAL_DARK } from './floor-plan.js';
+// The shade aisle: one broad solid teal band, 148 px wide, where
+// the cat is hidden. No dashed ghost band crosses any cone; the
+// countdown pill says when safety slides, the band itself is the
+// cover, printed in words along its length.
+import { FLOOR, TEAL_DARK } from './floor-plan.js';
 import { rr } from '../hud/canvas-kit.js';
-export const AISLE_HALF_WIDTH = 62;
+export const AISLE_HALF_WIDTH = 74;
 export function aisleCentreX(turn, y) {
   const t = (y - FLOOR.y) / FLOOR.h;
   return FLOOR.x + (turn.aisle + (t - 0.5) * 0.20) * FLOOR.w;
@@ -24,29 +24,18 @@ export function drawQuietAisle(ctx, turn) {
   ctx.lineTo(bottom + AISLE_HALF_WIDTH, FLOOR.y + FLOOR.h);
   ctx.lineTo(bottom - AISLE_HALF_WIDTH, FLOOR.y + FLOOR.h);
   ctx.closePath();
-  ctx.fillStyle = 'rgba(11,122,104,0.88)';
+  ctx.fillStyle = 'rgba(9,110,92,0.92)';
   ctx.fill();
-  ctx.lineWidth = 4;
+  ctx.lineWidth = 5;
   ctx.strokeStyle = TEAL_DARK;
   ctx.stroke();
-  // Carpet fringe lines run with the aisle, never across a cone edge
-  // as a forecast mark: they say "soft floor", not "next turn".
-  ctx.strokeStyle = 'rgba(247,236,210,0.35)';
+  ctx.strokeStyle = 'rgba(247,236,210,0.30)';
   ctx.lineWidth = 3;
-  for (const off of [-38, 0, 38]) {
+  for (const off of [-46, 0, 46]) {
     ctx.beginPath();
     ctx.moveTo(top + off, FLOOR.y + 8);
     ctx.lineTo(bottom + off, FLOOR.y + FLOOR.h - 8);
     ctx.stroke();
   }
-  ctx.restore();
-  ctx.save();
-  ctx.translate(bottom - 58, FLOOR.y + FLOOR.h - 118);
-  ctx.rotate(-Math.PI / 2 + 0.20);
-  ctx.fillStyle = '#ffffff';
-  ctx.font = '700 16px Georgia, serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('QUIET AISLE = HIDDEN', 0, 0);
   ctx.restore();
 }
